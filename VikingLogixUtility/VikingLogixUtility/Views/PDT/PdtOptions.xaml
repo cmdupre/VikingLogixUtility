@@ -52,7 +52,7 @@
                 ItemsSource="{Binding DataTypesItemsSource, Mode=OneWay}"
                 SelectedItem="{Binding DataTypesSelectedItem}"
                 IsEnabled="{Binding IsNotRunning}"
-                SelectionChanged="ListBox_SelectionChanged"/>
+                SelectionChanged="DataType_SelectionChanged"/>
         </GroupBox>
         <GroupBox
             Header="Tag Name Filter"

@@ -21,6 +21,7 @@ namespace VikingLogixUtility.Views.PDT
                 return;
 
             vm.TagEditorGridTable.Clear();
+            vm.FilterText = string.Empty;
         }
 
         private void FilterText_TextChanged(object sender, TextChangedEventArgs e)
@@ -33,7 +34,7 @@ namespace VikingLogixUtility.Views.PDT
             vm.FilterGridTable();
         }
 
-        private void ListBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void DataType_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             e.Handled = true;
 
@@ -41,6 +42,7 @@ namespace VikingLogixUtility.Views.PDT
                 return;
 
             vm.TagEditorGridTable.Clear();
+            vm.FilterText = string.Empty;
         }
     }
 }

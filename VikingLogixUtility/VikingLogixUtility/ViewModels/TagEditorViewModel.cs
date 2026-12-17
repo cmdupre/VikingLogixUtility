@@ -167,9 +167,6 @@ namespace VikingLogixUtility.ViewModels
                 NotifyPropertyChanged();
 
                 ClearTagEditor();
-
-                if (value is null || !value.Any())
-                    return;
             }
         }
 
@@ -373,6 +370,7 @@ namespace VikingLogixUtility.ViewModels
         {
             UdtItems.Clear();
             ParameterItems.Clear();
+            FilterText = string.Empty;
 
             if (PlcInfo is null ||
                 ScopeSelectedItem is null)
@@ -388,6 +386,7 @@ namespace VikingLogixUtility.ViewModels
         {
             ClearTagEditor();
             ParameterItems.Clear();
+            FilterText = string.Empty;
 
             if (PlcInfo is null ||
                 ScopeSelectedItem is null ||

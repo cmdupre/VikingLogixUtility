@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Data;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -120,7 +121,7 @@ namespace VikingLogixUtility.Models
             RefreshGrid(null);
         }
 
-        public void CopyToClipboard()
+        public void CopyToClipboard(ILoggable? logger = null)
         {
             var textBuilder = new StringBuilder();
 
@@ -130,22 +131,30 @@ namespace VikingLogixUtility.Models
 
             foreach (var row in selectedCellsByRow)
             {
-                var rowItem = row.Key;
+                var rowItem = (DataRowView)row.Key;
                 var rowValues = new List<string>();
 
                 foreach (var cell in row)
                 {
-                    //if (cell.Column.IsReadOnly)
-                    //    continue;
+                    var columnName = cell.Column.SortMemberPath;
 
-                    var cellValue = (cell.Column.GetCellContent(cell.Item) as TextBlock)?.Text ?? string.Empty;
+                    var cellValue = rowItem[columnName]?.ToString() ?? "[ERROR]";
+
                     rowValues.Add(cellValue);
                 }
 
                 textBuilder.AppendLine(string.Join("\t", rowValues));
             }
 
-            Clipboard.SetText(textBuilder.ToString());
+            try
+            {
+                if (textBuilder.Length > 0)
+                    Clipboard.SetText(textBuilder.ToString());
+            }
+            catch (COMException ex)
+            {
+                logger?.Log(ex.Message);
+            }
         }
 
         public void PasteFromClipboard(ILoggable? logger = null)
@@ -153,7 +162,16 @@ namespace VikingLogixUtility.Models
             if (table is null)
                 return;
 
-            var text = Clipboard.GetText();
+            var text = string.Empty;
+            try
+            {
+                text = Clipboard.GetText();
+            }
+            catch (COMException ex)
+            {
+                logger?.Log(ex.Message);
+                return;
+            }
 
             if (string.IsNullOrWhiteSpace(text))
                 return;

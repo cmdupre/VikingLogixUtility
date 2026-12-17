@@ -209,15 +209,15 @@
         {
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Viking Logix Utility"
-        "ProductCode" = "8:{21F8B64A-05A2-4F06-8A91-E2D729EED1BF}"
-        "PackageCode" = "8:{B2092964-6781-4A5E-8A30-4D1ED17D62E0}"
+        "ProductCode" = "8:{57D23C22-8E32-4077-9423-E3629FD141D1}"
+        "PackageCode" = "8:{138FFB7B-5487-4CD1-9DB9-D0C6E951A40B}"
         "UpgradeCode" = "8:{74AF0993-B619-4427-BE81-C1C0F6C9D471}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"
         "RemovePreviousVersions" = "11:TRUE"
         "DetectNewerInstalledVersion" = "11:TRUE"
         "InstallAllUsers" = "11:FALSE"
-        "ProductVersion" = "8:1.6.0"
+        "ProductVersion" = "8:1.6.1"
         "Manufacturer" = "8:Techneaux ICS"
         "ARPHELPTELEPHONE" = "8:"
         "ARPHELPLINK" = "8:"
@@ -759,7 +759,7 @@
         {
             "{5259A561-127C-4D43-A0A1-72F10C7B3BF8}:_3345419415C14BF493713F4D300CAC8A"
             {
-            "SourcePath" = "8:..\\VikingLogixUtility\\obj\\Debug\\net8.0-windows\\apphost.exe"
+            "SourcePath" = "8:..\\VikingLogixUtility\\obj\\Release\\net8.0-windows\\apphost.exe"
             "TargetName" = "8:"
             "Tag" = "8:"
             "Folder" = "8:_31366D88178B4553A45D0BBF113DE1FC"

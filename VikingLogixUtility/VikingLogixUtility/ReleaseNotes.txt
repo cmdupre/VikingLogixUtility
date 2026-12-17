@@ -6,6 +6,13 @@ Initial Release: 1/9/2025
 
 *******************************************************************************
 
+Version 1.6.1, 12/17/2026, C. Dupre
+- Clean up IPv4 regular expression.
+- Remove unused code from a previous change.
+- Clear filter text when changing listbox selections.
+- Copy all values to clipboard, not just rendered values.
+- Catch and log COMException when clipboard is locked by another process.
+
 Version 1.6.0, 9/3/2026, C. Dupre
 - Moved VikingLibPlcTagNet into a separate solution and created local Nuget package.
 - Imported into VikingLogixUtility.
