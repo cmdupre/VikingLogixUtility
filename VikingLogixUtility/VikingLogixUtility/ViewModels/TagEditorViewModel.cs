@@ -22,6 +22,7 @@ namespace VikingLogixUtility.ViewModels
         ICancelable,
         IExportable,
         IWriteable,
+        IFillable,
         IUdtsLoadable,
         IParametersLoadable
     {
@@ -55,6 +56,7 @@ namespace VikingLogixUtility.ViewModels
         public ICommand ExportClicked => new TagEditorExportCommand(this);
         public ICommand UdtItemsSelectionChanged => new LoadParametersCommand(this);
         public ICommand ScopeItemsSelectionChanged => new LoadUdtsCommand(this);
+        public ICommand FillColumnCommand => new FillColumnCommand(this);
 
         public void Dispose() => PlcInfo?.Dispose();
 
@@ -508,6 +510,13 @@ namespace VikingLogixUtility.ViewModels
                     tagProcessor.Write(this, tagName, columnName, writeValue);
                 }
             }
+        }
+
+        public void FillColumn()
+        {
+            var value = TagEditorGridTable.GetSelectedCellValue();
+
+            TagEditorGridTable.FillColumn(value);
         }
     }
 }

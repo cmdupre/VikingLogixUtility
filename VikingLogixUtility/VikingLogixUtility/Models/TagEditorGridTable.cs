@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using VikingLibPlcTagNet.Interfaces;
 using VikingLogixUtility.Common;
@@ -36,7 +37,85 @@ namespace VikingLogixUtility.Models
             grid.FrozenColumnCount = 2;
             grid.Sorting += Grid_Sorting;
 
+            // Binding for context menu
+
+            var cellStyle = new Style(typeof(DataGridCell));
+
+            var tagBinding = new Binding("DataContext")
+            {
+                RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(DataGrid), 1)
+            };
+
+            cellStyle.Setters.Add(new Setter(FrameworkElement.TagProperty, tagBinding));
+
+            var contextMenu = new ContextMenu();
+
+            var menuItem = new MenuItem { Header = "Fill..." };
+
+            menuItem.SetBinding(MenuItem.CommandProperty, new Binding("PlacementTarget.Tag.FillColumnCommand")
+            {
+                RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(ContextMenu), 1)
+            });
+
+            menuItem.SetBinding(MenuItem.CommandParameterProperty, new Binding("PlacementTarget")
+            {
+                RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(ContextMenu), 1)
+            });
+
+            contextMenu.Items.Add(menuItem);
+
+            cellStyle.Setters.Add(new Setter(FrameworkElement.ContextMenuProperty, contextMenu));
+
+            viewDataGrid.CellStyle = cellStyle;
+
             SetColumns(Constants.Value);
+        }
+
+        /// <summary>
+        /// Gets the value of the currently selected cell.
+        /// </summary>
+        /// <returns>string value</returns>
+        public string GetSelectedCellValue()
+        {
+            var cellInfo = grid.CurrentCell;
+
+            if (!cellInfo.IsValid || cellInfo.Item is null || cellInfo.Column is null)
+                return string.Empty;
+
+            string? propertyPath = cellInfo.Column is DataGridBoundColumn { Binding: Binding bound }
+                ? bound.Path.Path
+                : (cellInfo.Column.ClipboardContentBinding as Binding)?.Path.Path
+                  ?? cellInfo.Column.SortMemberPath;
+
+            if (string.IsNullOrEmpty(propertyPath))
+                return string.Empty;
+
+            object rowItem = cellInfo.Item;
+
+            if (rowItem is DataRowView rowView)
+                return rowView[propertyPath].ToString() ?? string.Empty;
+
+            return rowItem.GetType().GetProperty(propertyPath)?.GetValue(rowItem)?.ToString() ?? string.Empty;
+        }
+
+        /// <summary>
+        /// Fills the currently selected column with the provided value.
+        /// </summary>
+        /// <param name="value"></param>
+        public void FillColumn(string value)
+        {
+            var activeColumn = grid.CurrentColumn;
+
+            string? propertyName = activeColumn is DataGridBoundColumn { Binding: Binding bound }
+                        ? bound.Path.Path
+                        : (activeColumn.ClipboardContentBinding as Binding)?.Path.Path
+                          ?? activeColumn.SortMemberPath;
+
+            if (string.IsNullOrEmpty(propertyName)) return;
+
+            foreach (var item in grid.ItemsSource)
+                if (item is DataRowView rowView)
+                    rowView[propertyName] = value;
         }
 
         /// <summary>
@@ -162,7 +241,7 @@ namespace VikingLogixUtility.Models
             if (table is null)
                 return;
 
-            var text = string.Empty;
+            string text;
             try
             {
                 text = Clipboard.GetText();
